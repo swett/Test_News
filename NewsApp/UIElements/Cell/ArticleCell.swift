@@ -14,6 +14,7 @@ struct ArticleCell: View {
         VStack(alignment: .leading, spacing: 15) {
             WebImage(url: URL(string: article.urlToImage ?? ""))
                 .resizable()
+                .scaledToFill()
                 .frame(height: 90)
                 .cornerRadius(20)
             Text(article.title)

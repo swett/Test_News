@@ -19,15 +19,15 @@ final class NewsSearchViewModel: ObservableObject {
     @Published var showingArticles: [Article] = [] // UI shows 10 at a time
     
     // Pagination config
-    private let apiPageSize = 100     // fetch 100 per server page
-    private let uiBatchSize = 10      // reveal 10 per step
-    private var currentAPIServerPage = 0
-    private var totalApiPages = 1
-    private var totalResults = 0
+     let apiPageSize = 100     // fetch 100 per server page
+     let uiBatchSize = 10      // reveal 10 per step
+     var currentAPIServerPage = 0
+     var totalApiPages = 1
+     var totalResults = 0
     
     // Storage
-    private var allFetchedArticles: [Article] = [] // grows by 100
-    private var currentUIShownCount = 0            // grows by 10
+     var allFetchedArticles: [Article] = [] // grows by 100
+     var currentUIShownCount = 0            // grows by 10
     
     private let service: NewsAPIServiceProtocol
     private var cancellables = Set<AnyCancellable>()

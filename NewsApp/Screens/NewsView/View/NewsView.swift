@@ -66,26 +66,32 @@ extension NewsView {
 
 
 extension NewsView {
-    private var cells some View {
+    // Computed property only (OK in an extension)
+    private var cells: some View {
         CollectionLoadingView(loadingState: viewModel.loadingState) { items in
             ScrollView {
                 LazyVStack(spacing: 12) {
-                    ForEach(items) { article in
+                    // If Article is Identifiable: ForEach(items)
+                    // If not, use the id: variant below:
+                    ForEach(items /* or: , id: \.url */) { article in
                         ArticleCell(article: article) {
-                            // open detail / Safari
-                            if let url = URL(string: article.url) {
-                                viewModel.showBrowser(url: url)
-                            }
+                           
+                            viewModel.showBrowser(url: article.url)
+                            
                         }
                         .onAppear {
                             viewModel.loadMoreIfNeeded(currentItem: article)
                         }
+
                         Divider()
                     }
-                    // "Load more" spinner when we’re about to fetch another API page
-                    if items.count < viewModel.showingArticles.count || items.count % 10 == 0 {
+
+                    // Optional: show a spinner only when we’re actually fetching the next API page
+                    if viewModel.showingArticles.count < viewModel.totalResults,
+                       viewModel.showingArticles.count % 10 == 0 {
                         ProgressView().padding(.vertical, 16)
                     }
+
                     Spacer(minLength: 80)
                 }
                 .padding(.horizontal, 16)
@@ -109,7 +115,6 @@ extension NewsView {
                     .font(.subheadline)
                     .foregroundColor(.secondary)
                 Button("Retry") {
-                    // simply re-run by assigning same text to trigger bind
                     viewModel.searchText = viewModel.searchText
                 }
                 .padding(.top, 8)
