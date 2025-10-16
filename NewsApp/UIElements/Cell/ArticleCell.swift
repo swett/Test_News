@@ -11,25 +11,34 @@ struct ArticleCell: View {
     let article: Article
     let onTap: () -> Void
     var body: some View {
-        VStack(alignment: .leading, spacing: 15) {
-            WebImage(url: URL(string: article.urlToImage ?? ""))
-                .resizable()
-                .scaledToFill()
-                .frame(height: 90)
-                .cornerRadius(20)
-            Text(article.title)
-                .foregroundStyle(Color.theme.colorCF0F47)
-                .font(.system(size: 20, weight: .semibold))
-            Text(article.description ?? "")
-                .foregroundStyle(Color.theme.colorFF0B55)
-                .font(.system(size: 14, weight: .regular))
-                .lineLimit(2)
+        Button {
+            onTap()
+        } label: {
+            VStack(alignment: .leading, spacing: 15) {
+                WebImage(url: URL(string: article.urlToImage ?? ""))
+                    .resizable()
+                    .scaledToFill()
+                    .frame(height: 90)
+                    .cornerRadius(20)
+                Text(article.title)
+                    .foregroundStyle(Color.theme.colorCF0F47)
+                    .font(.system(size: 20, weight: .semibold))
+                HStack {
+                    Text(article.description ?? "")
+                        .foregroundStyle(Color.theme.colorFF0B55)
+                        .font(.system(size: 14, weight: .regular))
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                    Spacer()
+                }
+            }
+            .padding(.all, 16)
+            .background(
+                RoundedRectangle(cornerRadius: 24)
+                    .foregroundStyle(Color.theme.colorFFDEDE)
+            )
+
         }
-        .padding(.all, 16)
-        .background(
-            RoundedRectangle(cornerRadius: 24)
-                .foregroundStyle(Color.theme.colorFFDEDE)
-        )
     }
 }
 
