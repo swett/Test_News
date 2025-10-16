@@ -23,6 +23,7 @@ struct ArticleCell: View {
                 Text(article.title)
                     .foregroundStyle(Color.theme.colorCF0F47)
                     .font(.system(size: 20, weight: .semibold))
+                    .multilineTextAlignment(.leading)
                 HStack {
                     Text(article.description ?? "")
                         .foregroundStyle(Color.theme.colorFF0B55)
